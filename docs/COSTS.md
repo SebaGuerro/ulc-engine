@@ -1,6 +1,6 @@
 # What the ULC Engine costs to run
 
-Prices checked 20 Nov 2026, in USD, excluding VAT. "Measured" means taken from a real run's usage line; "estimate" means it has not run for real yet. Update this file after the first real V7.5 run (InviteTrip test).
+Prices checked 20 Nov 2026, in USD, excluding VAT. "Measured" means taken from a real run's usage line; "estimate" means it has not run for real yet. First real V7.5 run: InviteTrip, 20 Nov 2026 (see section 2).
 
 ## 1. Infrastructure (fixed, per month)
 
@@ -23,8 +23,8 @@ Claude Opus 5.5: $4 per million input tokens, $20 per million output tokens, cac
 
 | Step | Cost | Basis |
 |---|---|---|
-| Intake (read documents, pre-fill answers) | $0.05–0.15 for a PDF deck; ~$0.40 for many screenshots | measured $0.04 with no documents; estimate for 44 image slices |
-| V7.5 run 1 (founder report + internal report, web search) | **$1–3** | estimate; first real run pending |
+| Intake (read documents, pre-fill answers) | $0.05–0.15 for a PDF deck; **$0.70 measured** for 13 full-page screenshots (44 slices) | InviteTrip, 20 Nov 2026: 92K input / 16K output tokens |
+| V7.5 run 1 (founder report + internal report, web search) | **$1–3** with a PDF deck (estimate); **$3.90 per attempt measured** with 44 screenshot slices | InviteTrip, 20 Nov 2026: 655K input / 58K output tokens and 12 searches per attempt, ~10 minutes. The screenshots are re-sent at every search step; caching them is the next saving |
 | Interview brief | $0.13 | measured (Pocket) |
 | **Free assessment (what "Start the assessment" does)** | **≈ $1.50–3.50** | |
 | Follow-up interview (text) | $0.50–1.50 | measured $0.66 (test interview) |

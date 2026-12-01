@@ -59,7 +59,9 @@ export function splitSections(md) {
       const code = text.match(/^([A-E])([1-9])\.\s/);
       // Heading depth varies between runs (Pocket: "## A1.", live 18 Nov: "### A1." under "## A."), so match on text only.
       if (/Executive Decision Brief/i.test(text)) key = "EXEC";
-      else if (/^Source Register/i.test(text)) key = "SOURCES";
+      // Wording varies too (Pocket: "Source Register"; InviteTrip 20 Nov: "Sources: evidence register (internal)").
+      // Looser names only count as # / ## headings, so a "### Sources" inside a section can't take over.
+      else if (/^Source Register/i.test(text) || (h[1].length <= 2 && /^(Sources\b|Evidence Register)/i.test(text))) key = "SOURCES";
       else if (code) key = code[1] + code[2];
       else if (/^[A-E]\.\s/.test(text)) key = text[0];
       if (!title && h[1].length === 1 && !key) { title = text; continue; }
@@ -160,7 +162,7 @@ export function extract(rawMd) {
   // Title is "Pocket: Confidential ULC Internal…" or "OUTPUT 2: Confidential ULC internal…" (live 18 Nov) → fall back to the file name line.
   const t = (title || "").replace(/^OUTPUT\s*\d+\s*:\s*/i, "");
   const fromTitle = /internal strategic assessment/i.test(t.split(":")[0]) ? "" : t.split(":")[0].trim();
-  const fromFile = (md.match(/File name:\**\s*`?([^_`\s]+)_/i) || [])[1] || "";
+  const fromFile = (md.match(/File(?: name)?:\**\s*`?([^_`\s]+)_/i) || [])[1] || ""; // "File name:" (Pocket) or "**File:**" (InviteTrip)
   const company = fromTitle || fromFile || "UNKNOWN";
   const cutoff = (md.match(/Evidence cutoff:\W*(\d{1,2}\s+[A-Za-z]+\s+\d{4})/i) || md.match(/Evidence cutoff:\s*([^*\n]+)/) || [])[1]?.trim() || "UNKNOWN";
   const methodology = (md.match(/Methodology\s+(V[\d.]+)/i) || [])[1] || "V7.5";
