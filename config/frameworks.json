@@ -1,0 +1,44 @@
+{
+  "_comment": "Framework engine for Agent 05. Each piece: 1 primary + at most 1 secondary, with a one-line why. Rotation: no framework is primary on more than 30% of a week's pieces per channel. 'allowed' lists the mechanics content may use; 'forbidden' lists what is never allowed.",
+  "rotation": { "max_primary_share_per_week": 0.3, "min_distinct_primaries_per_week": 4 },
+  "frameworks": {
+    "cialdini": {
+      "name": "Cialdini: influence",
+      "allowed": ["reciprocity: genuinely useful free content, the free assessment", "commitment: micro-CTAs, polls, 'reply with your answer'", "authority via sourced data", "liking", "unity: 'builders like us'", "social proof ONLY when documented and permissioned", "scarcity ONLY when true"],
+      "forbidden": ["invented scarcity or deadlines", "undocumented social proof", "testimonials without permission"]
+    },
+    "kahneman_thaler": {
+      "name": "Kahneman / Thaler: behavioural economics",
+      "allowed": ["loss framing: cost of inaction, never invented losses", "anchoring in pricing content", "availability: one concrete story beats statistics", "System-1 hook + System-2 carousel pairing", "WYSIATI myth-busting", "base rates"],
+      "forbidden": ["fabricated loss figures"]
+    },
+    "ariely": {
+      "name": "Ariely: predictable irrationality",
+      "allowed": ["relativity and decoys in offer comparisons", "zero-price effect (free assessment CTA)", "IKEA effect: templates, interactive self-diagnosis", "social vs. market norms in community content"],
+      "forbidden": []
+    },
+    "pink": {
+      "name": "Daniel Pink: To Sell Is Human / Drive",
+      "allowed": ["attunement, buoyancy, clarity", "pitch formats: one-word, question, rhyming, subject-line, Twitter, Pixar pitch (TikTok/Reels arcs)", "autonomy, mastery, purpose for founder audiences"],
+      "forbidden": []
+    },
+    "duke": {
+      "name": "Annie Duke: decisions as bets",
+      "allowed": ["every campaign is a bet with an expected range and kill/scale criteria", "content on deciding under uncertainty, premortems, quitting", "avoid 'resulting'"],
+      "forbidden": []
+    },
+    "klaff": {
+      "name": "Oren Klaff: frame control",
+      "allowed": ["prize frame, never needy", "novelty and intrigue hooks", "croc-brain brevity", "hot cognition first, numbers second", "STRONG sequence for BOFU carousels"],
+      "forbidden": ["fake exclusivity"]
+    },
+    "sutherland": {
+      "name": "Rory Sutherland: Alchemy",
+      "allowed": ["reframing and meaningful denominators", "costly signals: craft as proof of care", "the opposite of a good idea can also be good (contrarian TOFU)", "psychological vs. logical value"],
+      "forbidden": ["reframes that change a fact or hide a caveat"]
+    },
+    "duarte": { "name": "Duarte: sparkline", "allowed": ["alternate what is / what could be across the month", "one STAR moment per month"], "forbidden": [], "supporting": true },
+    "dunford": { "name": "Dunford: positioning", "allowed": ["competitive alternatives from the buyer's view", "MOFU positioning pieces"], "forbidden": [], "supporting": true },
+    "minto": { "name": "Minto: pyramid", "allowed": ["answer first on LinkedIn"], "forbidden": [], "supporting": true }
+  }
+}

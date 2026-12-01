@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ulc/interview_brief",
+  "title": "interview_brief.json, produced by scripts/v75_to_interview_brief.mjs from a V7.5 run",
+  "type": "object",
+  "required": ["meta", "playback", "strengths", "suspected_weaknesses", "probes", "teaser_gap_count", "teaser_gap_areas", "call_brief_seed"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["company", "evidence_cutoff", "methodology", "generated_at", "llm_pass"],
+      "properties": {
+        "company": { "type": "string" },
+        "evidence_cutoff": { "type": "string" },
+        "methodology": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "llm_pass": { "type": "boolean", "description": "false = deterministic draft only, not yet rewritten in founder language" },
+        "founder_goal": { "type": ["string", "null"] },
+        "language": { "type": "string" }
+      }
+    },
+    "playback": {
+      "type": "string",
+      "description": "FOUNDER-FACING. What they build and why, in their words. No internal vocabulary."
+    },
+    "strengths": {
+      "type": "array",
+      "description": "FOUNDER-FACING text, only from SUPPORTED items or high-confidence statements.",
+      "items": {
+        "type": "object",
+        "required": ["text", "evidence", "source_section"],
+        "properties": { "text": { "type": "string" }, "evidence": { "type": "string" }, "source_section": { "type": "string" } }
+      }
+    },
+    "suspected_weaknesses": {
+      "type": "array",
+      "description": "INTERNAL ONLY.",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "evidence", "status", "taxonomy", "source_section"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "evidence": { "type": "string" },
+          "status": { "type": "string" },
+          "taxonomy": { "enum": ["icp_buyer", "problem_severity", "alternatives_competition", "willingness_to_pay", "revenue_mechanics", "delivery_readiness", "gtm_access", "founder_behaviour", "capacity_runway", "regulatory", "scope_sprawl"] },
+          "source_section": { "type": "string" },
+          "goal_relevance": { "type": "integer", "minimum": 0, "maximum": 3 }
+        }
+      }
+    },
+    "probes": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "intent", "sources", "decision_value"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string", "description": "Founder-facing wording: past behaviour, calibrated how/what. No internal vocabulary." },
+          "intent": { "type": "string", "description": "INTERNAL: what this probe is meant to reveal" },
+          "sources": { "type": "array", "items": { "type": "string" }, "description": "e.g. A5#2, E6#1, E2:coachability" },
+          "weakness_ids": { "type": "array", "items": { "type": "string" } },
+          "technique": { "type": "string", "description": "voss_label | calibrated_question | past_behaviour | base_rate | confidence_0_100 | premortem | what_would_change_mind" },
+          "decision_value": { "type": "integer", "minimum": 1, "maximum": 5 }
+        }
+      }
+    },
+    "teaser_gap_count": { "type": "integer", "minimum": 2, "maximum": 3 },
+    "teaser_gap_areas": {
+      "type": "array",
+      "description": "FOUNDER-FACING area names only (P0 C4 decision). No evidence, no advice.",
+      "items": { "type": "string" }
+    },
+    "call_brief_seed": {
+      "type": "object",
+      "description": "INTERNAL.",
+      "properties": {
+        "e5_offer": { "type": "string" },
+        "e8_decision": { "type": "string" },
+        "open_e6_questions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

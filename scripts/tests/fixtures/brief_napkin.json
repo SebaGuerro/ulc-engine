@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "company": "LabSwap (synthetic)",
+    "evidence_cutoff": "SYNTHETIC",
+    "methodology": "V7.5 (hand-written test fixture)",
+    "generated_at": "2026-11-13T12:50:33.425Z",
+    "llm_pass": true,
+    "founder_goal": "SYNTHETIC: raise a pre-seed round in 6 months",
+    "language": "en",
+    "fixture": true
+  },
+  "playback": "You want to build a marketplace where university labs can buy good used equipment from biotech startups that are closing down, taking 8% of each sale. The idea comes from seeing expensive equipment go to waste while labs struggle with budgets. Right now it is an early concept on paper, and you want it to be fundable within six months.",
+  "strengths": [
+    {
+      "text": "You have spotted a concrete mismatch: equipment leaving closing startups while labs stretch budgets",
+      "evidence": "Notebook sketch names both sides and the 8% take rate",
+      "source_section": "fixture"
+    },
+    {
+      "text": "You already have a clear way the business would earn money",
+      "evidence": "8% commission per completed sale",
+      "source_section": "fixture"
+    }
+  ],
+  "suspected_weaknesses": [
+    {
+      "id": "W1",
+      "text": "No buyer conversations",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "icp_buyer",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W2",
+      "text": "Unknown procurement process",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "willingness_to_pay",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W3",
+      "text": "Competitors not mapped",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "alternatives_competition",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W4",
+      "text": "Logistics assumed away",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "delivery_readiness",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W5",
+      "text": "Founder commitment conditional on funding",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "capacity_runway",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    }
+  ],
+  "probes": [
+    {
+      "id": "P1",
+      "question": "When did you last talk to someone who buys lab equipment? What did they tell you?",
+      "intent": "buyer contact",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "past_behaviour",
+      "decision_value": 5
+    },
+    {
+      "id": "P2",
+      "question": "Walk me through how a lab actually buys a centrifuge today. Who signs off?",
+      "intent": "procurement",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 5
+    },
+    {
+      "id": "P3",
+      "question": "What do labs do today when they need equipment and the budget is short?",
+      "intent": "alternatives",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 4
+    },
+    {
+      "id": "P4",
+      "question": "Who has already tried to solve this, and what happened to them?",
+      "intent": "competition",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 4
+    },
+    {
+      "id": "P5",
+      "question": "Once a sale happens, what has to happen before the lab can use the machine?",
+      "intent": "logistics",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 3
+    },
+    {
+      "id": "P6",
+      "question": "How many hours a week go into this today, and what changes if the round takes longer?",
+      "intent": "capacity",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "past_behaviour",
+      "decision_value": 3
+    },
+    {
+      "id": "P7",
+      "question": "How sure are you, 0 to 100, that labs would buy used rather than new? What would change your mind?",
+      "intent": "confidence",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "confidence_0_100",
+      "decision_value": 3
+    },
+    {
+      "id": "P8",
+      "question": "Imagine it's twelve months from now and this didn't work. What's the most likely reason?",
+      "intent": "premortem",
+      "sources": [
+        "premortem"
+      ],
+      "weakness_ids": [],
+      "technique": "premortem",
+      "decision_value": 5
+    }
+  ],
+  "teaser_gap_count": 2,
+  "teaser_gap_areas": [
+    "Who buys, and how they decide",
+    "What it takes to deliver a sale"
+  ],
+  "call_brief_seed": {
+    "e5_offer": "PMF / Business Validation Sprint",
+    "e8_decision": "QUALIFY FURTHER",
+    "open_e6_questions": []
+  }
+}

@@ -1,0 +1,15 @@
+# ULC engine worker: claims assessment jobs from the ULC Engine app and runs them. No public address.
+# Deploy from the ulc-engine folder:  fly deploy . --config deploy/fly/fly.toml --dockerfile deploy/fly/Dockerfile --remote-only
+app = "ulc-engine-worker"
+primary_region = "fra" # Frankfurt, next to the app (Vercel fra1) and its file storage
+
+[[mounts]]
+  source = "ulc_data"
+  destination = "/data"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb" # same as agro-cpr-api; raise with `fly scale memory 1024` if a big upload runs out of memory

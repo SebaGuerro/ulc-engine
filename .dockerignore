@@ -1,0 +1,11 @@
+# Allow-list: only what the Fly worker needs. Client data and the V7.5 prompt must never be in the image.
+*
+!package.json
+!package-lock.json
+!scripts/
+!config/
+!schemas/
+!prompts/
+prompts/02_pmf_assessment_v7_5.md
+!deploy/fly/start.sh
+scripts/tests/

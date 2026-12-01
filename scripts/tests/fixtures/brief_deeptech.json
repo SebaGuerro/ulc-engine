@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "company": "BearingSense (synthetic)",
+    "evidence_cutoff": "SYNTHETIC",
+    "methodology": "V7.5 (hand-written test fixture)",
+    "generated_at": "2026-11-13T12:50:33.427Z",
+    "llm_pass": true,
+    "founder_goal": "SYNTHETIC: sign a first paid pilot with a wind-farm operator in 6 months",
+    "language": "en",
+    "fixture": true
+  },
+  "playback": "You have built a model that combines physics with machine learning to spot bearing failures in wind turbines about three weeks earlier than today's tools, using vibration data. It grew out of your PhD and runs on historical datasets. The aim is to turn it into a paid pilot with a wind-farm operator within six months.",
+  "strengths": [
+    {
+      "text": "Your model has a specific, measurable promise: three weeks' earlier warning",
+      "evidence": "Stated lead time against current tools on historical data",
+      "source_section": "fixture"
+    },
+    {
+      "text": "You have deep technical command of the problem",
+      "evidence": "PhD research on this exact failure mode",
+      "source_section": "fixture"
+    }
+  ],
+  "suspected_weaknesses": [
+    {
+      "id": "W1",
+      "text": "No operator contact",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "icp_buyer",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W2",
+      "text": "Buyer and budget unknown",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "willingness_to_pay",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W3",
+      "text": "Narrow validation data",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "delivery_readiness",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W4",
+      "text": "Founder avoids selling",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "founder_behaviour",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    },
+    {
+      "id": "W5",
+      "text": "IP ownership unclear",
+      "evidence": "Synthetic fixture",
+      "status": "UNKNOWN",
+      "taxonomy": "regulatory",
+      "source_section": "fixture",
+      "goal_relevance": 2
+    }
+  ],
+  "probes": [
+    {
+      "id": "P1",
+      "question": "Who outside the university has seen the model run? What did they do next?",
+      "intent": "external validation",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "past_behaviour",
+      "decision_value": 5
+    },
+    {
+      "id": "P2",
+      "question": "At a wind-farm operator, who decides to buy maintenance software, and what do they spend today?",
+      "intent": "buyer",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 5
+    },
+    {
+      "id": "P3",
+      "question": "What happens today when a bearing fails early? Who pays for it?",
+      "intent": "problem severity",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 4
+    },
+    {
+      "id": "P4",
+      "question": "On how many turbine types and sites has the model been tested?",
+      "intent": "validation scope",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "base_rate",
+      "decision_value": 4
+    },
+    {
+      "id": "P5",
+      "question": "Tell me about the last time you tried to convince someone outside academia to use your work.",
+      "intent": "sales behaviour",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "past_behaviour",
+      "decision_value": 3
+    },
+    {
+      "id": "P6",
+      "question": "Who owns the code and the model today?",
+      "intent": "IP",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "calibrated_question",
+      "decision_value": 3
+    },
+    {
+      "id": "P7",
+      "question": "How sure are you, 0 to 100, that an operator would pay for three weeks' warning? What would change your mind?",
+      "intent": "confidence",
+      "sources": [
+        "fixture"
+      ],
+      "weakness_ids": [],
+      "technique": "confidence_0_100",
+      "decision_value": 3
+    },
+    {
+      "id": "P8",
+      "question": "Imagine it's twelve months from now and this didn't work. What's the most likely reason?",
+      "intent": "premortem",
+      "sources": [
+        "premortem"
+      ],
+      "weakness_ids": [],
+      "technique": "premortem",
+      "decision_value": 5
+    }
+  ],
+  "teaser_gap_count": 3,
+  "teaser_gap_areas": [
+    "Who buys, and what they pay today",
+    "How far the results travel beyond the lab",
+    "Getting to a first operator conversation"
+  ],
+  "call_brief_seed": {
+    "e5_offer": "PMF / Business Validation Sprint",
+    "e8_decision": "QUALIFY FURTHER",
+    "open_e6_questions": []
+  }
+}

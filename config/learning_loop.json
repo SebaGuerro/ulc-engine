@@ -1,0 +1,51 @@
+{
+  "_comment": "P6 learning loop (Agent 07 measurement + Duke monthly review). Results for a month live in clients/<slug>/campaigns/<yyyy-mm>/results/.",
+
+  "event_types": {
+    "reply": "Public reply or comment on a piece",
+    "dm": "Direct message that references a piece",
+    "assessment_start": "Free assessment form started (website form, utm_content = piece id)",
+    "assessment_complete": "Free assessment form submitted",
+    "booking_office_hours": "Office-hours slot booked",
+    "booking_interview": "Interview or 30-minute call booked",
+    "course_click": "Click to the self-paced PMF course",
+    "course_signup": "Self-paced PMF course sign-up",
+    "waitlist_signup": "Waitlist or pilot sign-up (Step 6 evidence)",
+    "lead": "Any other qualified lead sent to the CRM",
+    "customer": "Became a paying customer (CAC numerator)"
+  },
+  "lead_event_types": ["reply", "dm", "assessment_start", "assessment_complete", "booking_office_hours", "booking_interview", "course_signup", "waitlist_signup", "lead", "customer"],
+
+  "events_csv_header": ["date", "type", "piece", "channel", "persona", "qualified", "contact_ref", "source", "note"],
+  "_events_note": "One row per event. piece = the post id (utm_content, e.g. 2026-12-03_linkedin) or empty if unknown. persona = the brief persona key (icp | adjacent:<name>) | none | unknown. qualified = yes | no | unknown (a human judges replies/DMs against the persona definition). contact_ref = CRM id only: never a name, email or handle in this file.",
+
+  "metricool_header_aliases": {
+    "date": ["date", "published", "publication date", "fecha"],
+    "network": ["network", "social network", "red social", "platform"],
+    "text": ["text", "content", "post", "copy", "caption", "description"],
+    "link": ["link", "url", "permalink", "post url"],
+    "impressions": ["impressions", "impresiones"],
+    "reach": ["reach", "alcance"],
+    "reactions": ["likes", "reactions", "interactions", "me gusta"],
+    "comments": ["comments", "comentarios", "replies"],
+    "shares": ["shares", "reposts", "retweets", "compartidos"],
+    "saves": ["saves", "saved", "guardados"],
+    "clicks": ["clicks", "link clicks", "clics"],
+    "video_views": ["video views", "views", "plays", "reproducciones"]
+  },
+  "_metricool_note": "Metricool's per-post analytics export (Analytics → each network → Posts → download CSV/Excel saved as CSV). Its exact header row was not verified: if a column is not picked up, add its header text to the alias list. Networks are matched to channel keys through network_aliases.",
+  "network_aliases": { "linkedin": ["linkedin"], "x": ["twitter", "x", "twitter/x"], "instagram": ["instagram"], "tiktok": ["tiktok"] },
+
+  "cta_types": {
+    "assessment": "assessment",
+    "office_hours": "office.hours|bring us one decision",
+    "course": "course",
+    "interview": "30-minute|book a call|interview"
+  },
+
+  "review": {
+    "verdicts": ["SCALE", "KILL", "KEEP TESTING", "INSUFFICIENT DATA"],
+    "min_published_share": 0.6,
+    "_min_note": "Below this share of a bet's planned pieces actually published, the verdict must be INSUFFICIENT DATA: the bet was not run as designed."
+  }
+}

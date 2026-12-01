@@ -1,0 +1,24 @@
+# Confidential — never commit or deploy
+reference/v75_sample_output.md
+clients/*/
+!clients/.gitkeep
+brands/*/source/
+.env
+credentials.json
+token.json
+.tmp/
+node_modules/
+reference/v75_sample_founder_report.txt
+clients/*/.vercel-*
+**/portal_build/
+
+# ULC proprietary V7.5 prompt
+prompts/02_pmf_assessment_v7_5.md
+
+# macOS
+.DS_Store
+
+# ULC-confidential: local only
+docs/private/
+config/*.local.json
+docs/redteam_results*.json

@@ -1,0 +1,125 @@
+{
+  "_comment": "One evidence vocabulary for the whole engine, inherited from ULC PMF Assessment V7.5. Never invent a second scale. Never upgrade a status through wording. Missing evidence stays UNKNOWN (V7.5 B1).",
+  "status": {
+    "order_low_to_high": [
+      "CONTRADICTED",
+      "UNKNOWN",
+      "ASSUMED",
+      "HYPOTHESIS",
+      "UNVERIFIED",
+      "CLAIMED",
+      "PARTIALLY SUPPORTED",
+      "SUPPORTED",
+      "CUSTOMER-SUPPORTED",
+      "COMMERCIALLY VALIDATED"
+    ],
+    "values": {
+      "SUPPORTED": {
+        "chip": "Supported",
+        "shape": "filled-circle",
+        "meaning": "Direct evidence from a record, source or observation."
+      },
+      "PARTIALLY SUPPORTED": {
+        "chip": "Partly supported",
+        "shape": "half-circle",
+        "meaning": "Some evidence; scope or applicability incomplete."
+      },
+      "CLAIMED": {
+        "chip": "Claimed",
+        "shape": "outline-circle",
+        "meaning": "Stated by the founder; no record shown."
+      },
+      "UNVERIFIED": {
+        "chip": "Unverified",
+        "shape": "dashed-circle",
+        "meaning": "Asserted somewhere but not checked."
+      },
+      "UNKNOWN": {
+        "chip": "Unknown",
+        "shape": "question",
+        "meaning": "No evidence either way. Not a negative."
+      },
+      "HYPOTHESIS": {
+        "chip": "Hypothesis",
+        "shape": "diamond",
+        "meaning": "ULC reasoning to be tested; also any MARKET claim without a source."
+      },
+      "CONTRADICTED": {
+        "chip": "Contradicted",
+        "shape": "crossed-circle",
+        "meaning": "Evidence points against the claim."
+      },
+      "ASSUMED": {
+        "chip": "Assumed",
+        "shape": "diamond",
+        "meaning": "An assumption used in reasoning; no evidence yet."
+      },
+      "CUSTOMER-SUPPORTED": {
+        "chip": "Customer-supported",
+        "shape": "filled-square",
+        "meaning": "After Step 6: qualified customers show the problem through past behaviour.",
+        "requires_gate": "G02"
+      },
+      "COMMERCIALLY VALIDATED": {
+        "chip": "Commercially validated",
+        "shape": "filled-star",
+        "meaning": "After Step 6: real payments or binding commitments from qualified customers.",
+        "requires_gate": "G02"
+      }
+    },
+    "_comment": "V7.5 claim statuses: SUPPORTED, PARTIALLY SUPPORTED, CONTRADICTED, CLAIMED, ASSUMED, UNKNOWN (V7.5 §2). HYPOTHESIS and UNVERIFIED are engine-only aliases kept for the Flow B dossier (HYPOTHESIS ≈ ASSUMED; UNVERIFIED = asserted by a third party, unchecked). Post-validation levels use V7.5 provenance labels CUSTOMER-SUPPORTED and COMMERCIALLY VALIDATED (confirmed from the V7.5 prompt, 18 Nov 2026)."
+  },
+  "origin": {
+    "FOUNDER": "Stated by the founder (form, interview).",
+    "FOUNDER-RECORD": "Document or data the founder showed.",
+    "MARKET": "External source. Requires source_url, publisher, date_accessed (V7.5 Source Register format). Without them the status is HYPOTHESIS.",
+    "ULC ANALYSIS": "ULC reasoning or calculation.",
+    "CUSTOMER": "Primary customer research (Step 6)."
+  },
+  "respondent": [
+    "QUALIFIED ICP",
+    "PARTIALLY QUALIFIED",
+    "NOT ICP",
+    "UNKNOWN"
+  ],
+  "decision": [
+    "ADVANCE",
+    "REFINE",
+    "CHANGE DIRECTION",
+    "INCONCLUSIVE"
+  ],
+  "interview_upgrade_rule": "Interview answers can move UNKNOWN to CLAIMED (origin FOUNDER), or to FOUNDER-RECORD if a document is shown. Never to SUPPORTED on the founder's word alone.",
+  "v75_provenance": [
+    "FOUNDER/COMPANY-STATED",
+    "FOUNDER-CONFIRMED",
+    "ULC-RECONSTRUCTED (UNCONFIRMED)",
+    "EXTERNALLY SUPPORTED",
+    "CUSTOMER-SUPPORTED",
+    "COMMERCIALLY VALIDATED",
+    "REJECTED/REVISED"
+  ],
+  "v75_unknown_qualifiers": [
+    "INFORMATION NOT PROVIDED",
+    "NOT PUBLICLY FOUND",
+    "INACCESSIBLE",
+    "NOT YET TESTED",
+    "VERIFIED ABSENT",
+    "NOT ASSESSED"
+  ],
+  "v75_pmf_evidence_stage": [
+    "HYPOTHESIS ONLY",
+    "PROBLEM SIGNALS",
+    "PROBLEM VALIDATED",
+    "SOLUTION VALIDATION",
+    "EARLY COMMERCIAL PULL",
+    "REPEATABLE PMF SIGNALS",
+    "ESTABLISHED PMF",
+    "CANNOT DETERMINE"
+  ],
+  "v75_engagement_decision": [
+    "PURSUE",
+    "QUALIFY FURTHER",
+    "NURTURE",
+    "DECLINE"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_comment": "Channel roles and render specs. Specs as commonly published in 2026; re-verify before P4 publishing (platforms change them). Safe zones are conservative.",
+  "linkedin": {
+    "role": "Authority and point of view. Minto: answer first. Document carousels.",
+    "formats": {
+      "static": { "w": 1080, "h": 1350 },
+      "carousel": { "w": 1080, "h": 1350, "slides": [5, 10], "export": "pdf" }
+    },
+    "copy": { "max_chars": 3000, "hook_chars_before_fold": 210, "hashtags_max": 3 },
+    "safe_zone": { "top": 0, "bottom": 0, "side": 60 }
+  },
+  "x": {
+    "role": "Sharp takes, threads, conversation.",
+    "formats": { "static": { "w": 1600, "h": 900 }, "square": { "w": 1080, "h": 1080 } },
+    "copy": { "max_chars_per_post": 280, "thread_max_posts": 8, "hashtags_max": 1 },
+    "safe_zone": { "top": 0, "bottom": 0, "side": 60 }
+  },
+  "instagram": {
+    "role": "Carousels, Reels, Stories. Closeness: the people behind ULC.",
+    "formats": {
+      "static": { "w": 1080, "h": 1350 },
+      "carousel": { "w": 1080, "h": 1350, "slides": [5, 10] },
+      "motion_video": { "w": 1080, "h": 1920, "seconds": [15, 45], "captions": "burned-in" },
+      "founder_script": { "w": 1080, "h": 1920, "seconds": [20, 60] }
+    },
+    "copy": { "max_chars": 2200, "hashtags_max": 5 },
+    "safe_zone": { "top": 250, "bottom": 400, "side": 60 }
+  },
+  "tiktok": {
+    "role": "Hook in 1–2 s, story arcs, founder-led.",
+    "formats": {
+      "carousel": { "w": 1080, "h": 1920, "slides": [4, 8] },
+      "motion_video": { "w": 1080, "h": 1920, "seconds": [15, 45], "captions": "burned-in" },
+      "founder_script": { "w": 1080, "h": 1920, "seconds": [20, 60] }
+    },
+    "copy": { "max_chars": 2200, "hashtags_max": 4 },
+    "safe_zone": { "top": 160, "bottom": 480, "side": 120 }
+  },
+  "ai_label": "Apply each platform's AI-generated-content label where imagery or video is AI-generated (verify current rules at P4)."
+}

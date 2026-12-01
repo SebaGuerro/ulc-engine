@@ -1,0 +1,35 @@
+{
+  "_comment": "Flow A (client founders) switches. P5 prep, 17 Nov 2026.",
+  "privacy_notice": {
+    "version": null,
+    "approved_by_legal": false,
+    "_rule": "intake.mjs refuses real founders until approved_by_legal is true and version is set (e.g. \"2026-12-01\"). Synthetic test founders (--synthetic) are allowed. Draft: docs/PRIVACY_NOTICE_DRAFT.md."
+  },
+  "questionnaire": {
+    "q1": "What are you building?",
+    "q2": "Where are you on your journey?",
+    "q3": "Website / additional materials",
+    "q4": "Most important goal for the next 3-6 months",
+    "q5": "Biggest challenge to that goal",
+    "q6": "What you've tried, and the results",
+    "q7": "What success looks like in 3-6 months",
+    "q8": "What happens if you don't reach the goal",
+    "q9": "Most valuable kind of support",
+    "q10": "Open to investing in professional support?",
+    "q11": "Realistic budget",
+    "q12": "Name and role",
+    "q13": "Email",
+    "q14": "Can you approve an engagement with ULC?",
+    "q15": "How did you hear about ULC?"
+  },
+  "mandatory_before_assessment": ["q4"],
+  "qualification_questions": ["q10", "q11", "q14"],
+  "readable_material": [".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".md", ".txt"],
+  "ask_for_pdf": [".pptx", ".ppt", ".key", ".docx", ".doc", ".pages", ".xlsx"],
+  "v75": {
+    "max_output_tokens": 64000,
+    "max_searches": 15,
+    "max_fetches": 8,
+    "founder_report_title_pattern": "Founder-Facing|Founder Business"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Metricool bulk-import settings. Source: help.metricool.com 'How to schedule posts in batch with a CSV file' (read 17 Nov 2026). The page lists the template fields but not the exact header row: download the template (Calendar → Import CSV) and paste its first line into header_override to make the export match it exactly.",
+  "header_override": null,
+  "header_from_help_annex": ["Text", "Date", "Time", "Draft", "Facebook", "Twitter/X", "LinkedIn", "GBP", "Instagram", "Pinterest", "TikTok", "YouTube", "Threads", "Bluesky", "Picture Url 1", "Picture Url 2", "Picture Url 3", "Picture Url 4", "Picture Url 5", "Picture Url 6", "Picture Url 7", "Picture Url 8", "Picture Url 9", "Picture Url 10", "Alt text picture 1", "Alt text picture 2", "Alt text picture 3", "Alt text picture 4", "Alt text picture 5", "Alt text picture 6", "Alt text picture 7", "Alt text picture 8", "Alt text picture 9", "Alt text picture 10", "Document title", "Shortener", "Video Thumbnail Url", "Video Cover Frame", "Twitter/X Can reply", "Twitter/X Type", "Twitter/X Poll Duration minutes", "Twitter/X Poll Option 1", "Twitter/X Poll Option 2", "Twitter/X Poll Option 3", "Twitter/X Poll Option 4", "Pinterest Board", "Pinterest Pin Title", "Pinterest Pin Link", "Pinterest Pin New Format", "Instagram Post Type", "Instagram Show Reel On Feed", "YouTube Video Title", "YouTube Video Type", "YouTube Video Privacy", "YouTube video for kids", "YouTube Video Category", "YouTube Video Tags", "YouTube Playlist", "YouTube Notify Subscribers", "GBP Post Type", "Facebook Post Type", "Facebook Title", "First Comment Text", "TikTok Title", "TikTok disable comments", "TikTok disable duet", "TikTok disable stitch", "TikTok Post Privacy", "TikTok Branded Content", "TikTok Your Brand", "TikTok Auto Add Music", "TikTok Photo Cover Index", "TikTok musicId", "TikTok music title", "TikTok music author", "TikTok music previewUrl", "TikTok music thumbnailUrl", "TikTok music soundVolume", "TikTok music originalVolume", "TikTok music startMillis", "TikTok music endMillis", "LinkedIn Type", "LinkedIn Poll Question", "LinkedIn Poll Option 1", "LinkedIn Poll Option 2", "LinkedIn Poll Option 3", "LinkedIn Poll Option 4", "LinkedIn Poll Duration", "LinkedIn Show link preview", "LinkedIn Images as Carousel", "Threads Reply Control", "Threads Is Spoiler", "Threads Post Type", "Brand name (Optional)"],
+  "network_column": { "linkedin": "LinkedIn", "x": "Twitter/X", "instagram": "Instagram", "tiktok": "TikTok" },
+  "rows_per_file": 50,
+  "date_format": "YYYY-MM-DD",
+  "time_format": "HH:MM:SS",
+  "timezone_note": "Times are local to the Metricool brand's time zone setting; set the ULC brand to Europe/Berlin.",
+  "default_times": { "linkedin": "08:30:00", "x": "12:30:00", "instagram": "18:00:00", "tiktok": "19:00:00" },
+  "_times_note": "Starting defaults only; Agent 07 learns the best time per channel from results.",
+  "brand_name": "ULC",
+  "media_base_url": null,
+  "link": { "base": "https://unconventionalleaders.io/", "anchor": "#project-form", "utm_medium": "social" }
+}

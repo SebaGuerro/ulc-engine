@@ -1,0 +1,22 @@
+{
+  "_comment": "AUTOMATION doc Step 10 §4. Same rhythm as V7.5 D3 five-post structure (2 awareness, 2 evaluation, 1 commercial decision).",
+  "weekly": {
+    "Mon": "TOFU",
+    "Tue": "MOFU",
+    "Wed": "BOFU",
+    "Thu": "MOFU",
+    "Fri": "TOFU"
+  },
+  "channels_per_brand": {
+    "flow_b_ulc": ["linkedin", "x", "instagram", "tiktok"],
+    "flow_a_client_default": "1-2 channels chosen on V7.5 D2 channel evidence; ULC signs off the choice"
+  },
+  "approval_timeline_days": {
+    "pack_ready_by_day_of_previous_month": 20,
+    "compliance_review": 2,
+    "ulc_review": 2,
+    "founder_review": 3
+  },
+  "founder_non_response": "hold",
+  "founder_repost": "Client company account publishes; founder receives a repost reminder with a suggested comment."
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ulc/founder_record",
+  "title": "clients/{slug}/founder_record.json: single source of truth per founder",
+  "type": "object",
+  "required": ["slug", "created_at", "contact", "consent", "intake", "stage"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "flow": { "enum": ["A", "B"], "default": "A" },
+    "contact": {
+      "type": "object",
+      "required": ["name", "email"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "email": { "type": "string" },
+        "handles": { "type": "object", "additionalProperties": { "type": "string" }, "description": "linkedin, instagram, x ... used for dedupe" },
+        "company": { "type": "string" },
+        "country": { "type": "string", "description": "ISO 3166-1 alpha-2; drives privacy regime" },
+        "language": { "type": "string", "description": "BCP-47; interview and founder-facing outputs mirror it" }
+      }
+    },
+    "source_channel": { "enum": ["website", "linkedin", "instagram", "email", "referral", "other"] },
+    "referrer": { "type": ["string", "null"] },
+    "consent": {
+      "type": "object",
+      "required": ["privacy_notice_version", "accepted_at"],
+      "properties": {
+        "privacy_notice_version": { "type": "string" },
+        "accepted_at": { "type": "string", "format": "date-time" },
+        "ai_disclosure_shown": { "type": "boolean" },
+        "voice_recording": { "type": ["boolean", "null"] },
+        "confidential_materials_ok": { "type": "boolean", "description": "Founder confirms ULC may process the uploaded material under NDA terms" }
+      }
+    },
+    "intake": {
+      "type": "object",
+      "description": "AUTOMATION Step 1 questionnaire. Each answer stores whether it was asked, pre-filled from material, or confirmed.",
+      "properties": {
+        "answers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "provenance"],
+            "properties": {
+              "value": {},
+              "provenance": { "enum": ["asked", "prefilled_from_material", "prefilled_confirmed", "prefilled_corrected"] },
+              "material_ref": { "type": "string" }
+            }
+          }
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "kind"],
+            "properties": {
+              "path": { "type": "string" },
+              "kind": { "enum": ["pitch_deck", "whitepaper", "strategy_doc", "napkin_photo", "one_pager", "link", "demo", "other"] },
+              "received_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "qualification": {
+          "type": "object",
+          "description": "Q10-Q14. Captured, never gates the free assessment.",
+          "properties": {
+            "open_to_invest": {}, "budget": {}, "approval_authority": {}
+          }
+        }
+      }
+    },
+    "stage": {
+      "enum": ["intake", "assessed_preliminary", "assessed", "interview_offered", "interviewed", "reassessed", "review_call_booked", "proposal_sent", "client", "g01_passed", "g02_passed", "declined", "closed"]
+    },
+    "free_assessment": {
+      "type": "object",
+      "properties": { "company_key": { "type": "string" }, "last_run_at": { "type": "string", "format": "date-time" } }
+    },
+    "interview": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["text", "voice", null] },
+        "booked_for": { "type": ["string", "null"], "format": "date-time" },
+        "status": { "enum": ["not_offered", "offered", "booked", "in_progress", "done", "abandoned"] }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "description": "Paths relative to clients/{slug}/",
+      "properties": {
+        "v75_run_1": { "type": "string" },
+        "v75_run_2": { "type": "string" },
+        "interview_brief": { "type": "string" },
+        "transcript": { "type": "string" },
+        "founder_summary": { "type": "string" },
+        "founder_report": { "type": "string" },
+        "weakness_map": { "type": "string" },
+        "call_brief": { "type": "string" }
+      }
+    },
+    "regulated_category": { "type": ["string", "null"], "description": "Set when the business is in a regulated category; enables the Compliance queue" },
+    "drive_folder_id": { "type": ["string", "null"] },
+    "hubspot_contact_id": { "type": ["string", "null"] },
+    "log": {
+      "type": "array",
+      "items": { "type": "object", "required": ["at", "event"], "properties": { "at": { "type": "string" }, "event": { "type": "string" }, "by": { "type": "string" } } }
+    }
+  }
+}

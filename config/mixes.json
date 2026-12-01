@@ -1,0 +1,19 @@
+{
+  "_comment": "P0 defaults (2026-11-13). Tune after month 1.",
+  "persona_mix": { "icp": 0.8, "adjacent_test": 0.2, "tag_rule": "Every adjacent-persona piece carries persona=adjacent:{name}." },
+  "flow_b_personas": {
+    "_decision": "P2 checkpoint, 17 Nov 2026 (Sebastian): P1 primary, P0 test. Based on clients/ulc/market/2026-11/00_summary.md.",
+    "icp": { "id": "P1", "name": "funded-web3-gtm", "description": "Funded Web3 (and Web3+AI) companies, seed to Series A, with a product live but weak go-to-market: unclear ICP, low activation or retention, revenue not following the tech." , "share": 0.8, "bofu_cta": "free commercial assessment, then the PMF & Validation Sprint (€3.5–5k)" },
+    "adjacent": [
+      { "id": "P0", "name": "early-stage-founders", "description": "Pre-seed / bootstrapped Web3 and AI founders before PMF.", "share": 0.2, "bofu_cta": "low-ticket route (courses / Traction Lab), not the sprint", "test_signal": "share of P0 assessment starts that convert to any paid offer within 60 days" }
+    ],
+    "not_in_social_content": ["P2 Web2 companies entering tokenisation", "P3 VCs with stalled portfolio companies"],
+    "intake_rule": "Free assessment asks funding stage early; P0 leads are routed to low-ticket offers instead of a review call."
+  },
+  "video_mix_ig_tiktok": { "carousel_or_still": 0.5, "motion_video": 0.3, "founder_script": 0.2 },
+  "free_assessment_limit": { "per": "company", "count": 1, "days": 90 },
+  "interview": { "who": "every assessed founder", "modes": ["text", "voice"] },
+  "founder_report_gap_disclosure": "v75_full",
+  "_founder_report_note": "D1 (16 Nov 2026): founders receive V7.5's founder report as produced, ratings and weakness detail included. The interview teaser still names gap areas only. Section E content (founder evaluation, engagement decision, ULC pricing) never reaches the founder.",
+  "teaser_gap_count": { "min": 2, "max": 3 }
+}

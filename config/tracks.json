@@ -1,0 +1,30 @@
+{
+  "_comment": "Content phases per client (P0 decision 2026-11-13). Flow B (ULC itself) runs track_1 from month 1 on all 4 channels.",
+  "phases": {
+    "icp_probe": {
+      "window": "after G01, before G02",
+      "purpose": "Evaluate which candidate ICP responds. Not an awareness campaign at volume.",
+      "allowed_max_status_for_claims": "SUPPORTED",
+      "forbidden_claim_types": ["product efficacy", "customer demand", "traction", "ROI", "customer satisfaction"],
+      "pieces_per_month": "8-16 across 1-2 channels, split evenly across 2-3 candidate personas",
+      "required_cta": "survey, interview invitation, waitlist or pilot sign-up (V7.5 C2/C4 neutral wording)",
+      "measures": ["replies by persona", "survey starts by persona", "interview bookings by persona", "qualified-respondent rate (V7.5 respondent scale)"],
+      "outputs_to": "Step 6 evidence ledger"
+    },
+    "track_1": {
+      "name": "Awareness",
+      "window": "Flow B: from month 1. Flow A: after G02 (exact ICP known).",
+      "forbidden_claim_types": ["product efficacy", "customer demand", "traction", "ROI", "customer satisfaction"],
+      "exception": "A forbidden claim type is allowed only if that specific claim is COMMERCIALLY VALIDATED.",
+      "bofu_mode_before_G02": "soft conversion (waitlist, survey, interview invite, pilot sign-up) logged as Step 6 evidence"
+    },
+    "track_2": {
+      "name": "Selling",
+      "unlock": "G02 passed AND V7.5 C6 sales-content release gate passed. If they disagree, stays locked.",
+      "claim_rule": "Every benefit claim needs its own CUSTOMER-SUPPORTED or COMMERCIALLY VALIDATED support. If demand was not tested, speak to the validated problem only."
+    }
+  },
+  "stop_list_rule": "Respect the client's V7.5 B5 STOP column. Content may not imply what STOP forbids.",
+  "regulated_categories": ["financial products", "crypto", "trading", "investment", "lending", "health", "gambling"],
+  "regulated_rule": "Every piece, any track, passes the Compliance queue (named ULC partner) before publishing. Jurisdictions: GDPR/EU marketing rules for DE and BE, Swiss rules for CH, plus the client's actual target markets."
+}

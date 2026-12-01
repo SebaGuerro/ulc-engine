@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ulc/weakness_map",
+  "title": "weakness_map.json: INTERNAL ONLY. Never founder-facing; every string here is on the audit forbidden list for public copy.",
+  "type": "object",
+  "required": ["company", "updated_at", "items"],
+  "properties": {
+    "company": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "item", "taxonomy", "evidence_quotes", "confidence", "status", "origin"],
+        "properties": {
+          "id": { "type": "string" },
+          "item": { "type": "string" },
+          "taxonomy": { "type": "string" },
+          "evidence_quotes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["quote", "where"],
+              "properties": { "quote": { "type": "string" }, "where": { "type": "string", "description": "transcript turn, material page or V7.5 section" } }
+            }
+          },
+          "signals": {
+            "type": "array",
+            "items": { "enum": ["deflection", "vague_where_numbers_expected", "over_indexing_on_technology", "we_i_mismatch", "topic_skipped_twice", "inconsistent_with_material", "premortem_reveal", "low_confidence_self_rating", "direct_statement"] }
+          },
+          "confidence": { "enum": ["low", "medium", "high"] },
+          "status": { "type": "string" },
+          "origin": { "type": "string" },
+          "goal_relevance": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "first_seen": { "type": "string", "description": "v75_run_1 | interview" }
+        }
+      }
+    }
+  }
+}

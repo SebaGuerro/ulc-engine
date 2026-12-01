@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ulc/claim",
+  "title": "Evidence-labelled claim (used everywhere)",
+  "type": "object",
+  "required": ["text", "status", "origin"],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string" },
+    "status": { "enum": ["SUPPORTED", "PARTIALLY SUPPORTED", "CONTRADICTED", "CLAIMED", "ASSUMED", "UNVERIFIED", "UNKNOWN", "HYPOTHESIS", "CUSTOMER-SUPPORTED", "COMMERCIALLY VALIDATED"] },
+    "origin": { "enum": ["FOUNDER", "FOUNDER-RECORD", "MARKET", "ULC ANALYSIS", "CUSTOMER"] },
+    "evidence": { "type": "string", "description": "Quote, record reference or observation." },
+    "source_section": { "type": "string", "description": "e.g. V7.5 A3, interview turn 7" },
+    "source_url": { "type": "string" },
+    "publisher": { "type": "string" },
+    "date_accessed": { "type": "string", "format": "date" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "origin": { "const": "MARKET" } } },
+      "then": {
+        "anyOf": [
+          { "required": ["source_url", "publisher", "date_accessed"] },
+          { "properties": { "status": { "const": "HYPOTHESIS" } } }
+        ]
+      }
+    }
+  ]
+}
